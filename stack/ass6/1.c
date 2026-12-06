@@ -15,39 +15,39 @@ void push() {
 
         top++;
         stack[top] = input;
-        printf("Element %d added to the stack:", input);
+        printf("Element %d added to the stack\n", input);
     }
     
 }
 
 void pop() {
     if(top == -1) {
-        printf("Stack underflow!");
+        printf("Stack underflow!\n");
     }
     else {
-        printf("Element %d deleted from stack", stack[top]);
+        printf("Element %d deleted from stack\n", stack[top]);
         top--;
     }
 }
 
 void peek() {
     if(top == -1) {
-        printf("Stack underflow!");
+        printf("Stack underflow!\n");
     }
     else {
-        printf("Element %d deleted from stack", stack[top]);
+        printf("Element %d deleted from stack\n", stack[top]);
     }
 }
 
 void display() {
     int i = top;
     if(top == -1) {
-        printf("Stack Underflow!");
+        printf("Stack Underflow!\n");
     }
     else {
+        printf("the stack elements are:");
         while(i != 0) {
-            printf("the stack elements are:");
-            printf("%d", stack[i]);
+            printf("%d\n", stack[i]);
             i--;
         }
     }
