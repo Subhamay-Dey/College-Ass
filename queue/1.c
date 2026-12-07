@@ -2,48 +2,61 @@
 #define MAX 5
 
 int queue[MAX];
-int top = -1; 
+int front = -1; 
 int rear = -1;
 
 void push() {
     int value;
-    if(top == MAX - 1) {
-        printf("Stack Overflow!\n");
-        return;
-    }
-
     printf("Enter the value:");
     scanf("%d", &value);
 
-    top++;
-    queue[rear] = value;
-    printf("Element added to the queue\n:", value);
+    if(rear == MAX - 1) {
+        printf("Stack Overflow!\n");
+        return;
+    }
+    else if(front == -1 && rear == -1) {
+        front = rear = 0;
+        queue[rear] = value;
+    }
+    else {
+        rear++;
+        queue[rear] = value;
+    }
+
+    printf("Element %d added to the queue\n:", queue[rear]);
 }
 
 void pop() {
-    if(top == -1) {
-        printf("Stack Undeflow!\n");
+    if(front == -1 && rear == -1) {
+        printf("Queue Undeflow!\n");
         return;
     }
-    printf("Element %d deleted from stack\n", queue[top]);
-    top--;
+    else if(front == 0 && rear == 0)
+    {
+        printf("Element %d deleted from queue\n", queue[front]);
+        front = rear = -1;
+    }
+    else {
+        printf("Element %d deleted from queue\n", queue[front]);
+        front++;
+    }
 }
 
 void peek() {
-    if(top == -1) {
-        printf("Stack Undeflow!\n");
+    if(front == -1 && rear == -1) {
+        printf("Queue Undeflow!\n");
         return;
     }
-    printf("Top element %d from the queue\n", queue[top]);
+    printf("front element %d from the queue\n", queue[front]);
 }
 
 void display() {
-    if(top == -1) {
-        printf("Stack Undeflow!\n");
+    if(front == -1 && rear == -1) {
+        printf("Queue Undeflow!\n");
         return;
     }
     printf("The elements %d from the queue:\n");
-    for(int i = top; i <= rear; i++) {
+    for(int i = front; i <= rear; i++) {
         printf("%d\n", queue[i]);
     }
     printf("\n");
