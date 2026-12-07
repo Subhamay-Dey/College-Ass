@@ -48,3 +48,30 @@ void display() {
         printf("\n");
     }
 }
+
+void insertEnd() {
+    struct node *temp = head;
+
+    int value;
+    printf("Enter the value:");
+    scanf("%d", &value);
+
+    struct node *newnode = (struct node*)malloc(sizeof(struct node));
+    newnode->data = value;
+    newnode->next = NULL;
+    newnode->prev= NULL;
+    
+    if(head == NULL){
+        head = newnode;
+        return;
+    }
+    else {
+        while(temp->next != NULL){
+            temp = temp->next;
+        }
+        temp->next = newnode;
+        newnode->prev = temp;
+        printf("Element %d added to the doubly linked list:", newnode->data);
+    }
+}
+
