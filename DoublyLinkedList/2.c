@@ -33,3 +33,18 @@ void insertionBegin() {
     
 }
 
+void display() {
+    struct node *temp = head;
+    
+    if(head == NULL){
+        printf("Doubly Linked list is empty");
+        return;
+    }
+    else{
+        while(temp != NULL) {
+            printf("%d<->",temp->data);
+            temp = temp->next;
+        }
+        printf("\n");
+    }
+}
