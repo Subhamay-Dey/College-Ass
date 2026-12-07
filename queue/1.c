@@ -31,7 +31,7 @@ void pop() {
         printf("Queue Undeflow!\n");
         return;
     }
-    else if(front == 0 && rear == 0)
+    else if(front == rear)
     {
         printf("Element %d deleted from queue\n", queue[front]);
         front = rear = -1;
