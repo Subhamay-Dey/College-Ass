@@ -117,3 +117,47 @@ void insertBefore() {
     printf("New node inserted before %d, which is %d:", target, newnode->data);
 
 }
+
+void insertAfter() {
+    struct node *temp = head;
+    
+    int value;
+    printf("Enter the value:");
+    scanf("%d", &value);
+
+    struct node *newnode = (struct node*)malloc(sizeof(struct node));
+    newnode->data = value;
+    newnode->next = NULL;
+    newnode->prev = NULL;
+
+    int target;
+    printf("Enter the node value after which new node will be inserted:");
+    scanf("%d", &target);
+    
+    if(head == NULL){
+        printf("Doubly Linked list is empty");
+        return;
+    }
+    else {
+        while(temp != NULL && temp->data != target) {
+            temp = temp->next;
+        }
+        if(temp == NULL){
+            printf("Node with value %d not found", target);
+            free(newnode);
+            return;
+        }
+        if(temp->next == NULL) {
+            newnode->prev = temp;
+            temp->next = newnode;
+        }
+        else {
+            newnode->prev = temp;
+            newnode->next = temp->next;
+            temp->next->prev = newnode;
+            temp->next = newnode;
+        }
+    }
+    printf("New node inserted after %d, which is %d:", target, newnode->data);
+
+}
