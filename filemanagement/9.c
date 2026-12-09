@@ -11,7 +11,6 @@ int main() {
     struct products p;
     float value;
     float total = 0;
-    char ch;
     fp1 = fopen("products.txt", 'r');
 
     if(fp1 == NULL)
