@@ -35,11 +35,11 @@ int main(int argc,char *argv[]) {
     while(r1 == 1 && r2 == 1)
     {
         if(n1 <= n2) {
-            putc(fp3, n1);
+            fprintf(fp3, "%d", n1);
             r1 = fscanf(fp1, "%d", &n1);
         }
         else {
-            putc(fp3, n2);
+            fprintf(fp3, "%d", n2);
             r2 = fscanf(fp2, "%d", &n2);
         }
     }
