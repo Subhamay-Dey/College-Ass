@@ -7,13 +7,13 @@ int isPrime(int n) {
         return 1;
     }
     else {
-        for(int i = 1; i <= n/2; i++) {
+        for(int i = 2; i <= n/2; i++) {
             if(n % i == 0) {
                 count++;
             }
         }
 
-        if(count == 1) {
+        if(count == 0) {
             printf("%d is a prime number\n", n);
             return 0;
         }
