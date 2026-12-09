@@ -8,8 +8,8 @@
       "args": [],
       "stopAtEntry": false,
       "externalConsole": true,
-      "cwd": "c:/Users/COM/College-Ass/queue",
-      "program": "c:/Users/COM/College-Ass/queue/build/Debug/outDebug",
+      "cwd": "c:/Users/COM/College-Ass/pointers",
+      "program": "c:/Users/COM/College-Ass/pointers/build/Debug/outDebug",
       "MIMode": "gdb",
       "miDebuggerPath": "gdb",
       "setupCommands": [
