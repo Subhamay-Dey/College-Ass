@@ -10,7 +10,7 @@ int main() {
     FILE *fp1;
     struct products p;
     char ch;
-    fp1 = fopen("fle1.txt", 'r');
+    fp1 = fopen("products.txt", 'r');
 
     if(fp1 == NULL)
     {
